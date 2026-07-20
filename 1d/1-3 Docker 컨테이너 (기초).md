@@ -189,6 +189,42 @@ sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --reload
 ```
 
+### 방화벽 비활성화 () : 실습 환경에서 
+```bash
+sudo systemctl stop firewalld
+sudo systemctl disable firewalld
+sudo systemctl status firewalld
+
+```
+
+### DB (MySQL, PostgreSQL)
+```bash
+# 1. Docker에 MySQL 띄우기
+docker pull mysql
+
+docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=1234 -d -p 3306:3306 mysql:latest
+
+# 2. postgres SQL
+docker pull postgres:latest
+
+docker run -p 5432:5432 --name test-postgres \
+-e POSTGRES_PASSWORD=1234 \
+-d postgres:latest
+
+```
+
+### 모든 컨테이너 강제 제거 
+```bash
+docker rm -f $(docker ps -aq)
+```
+
+### 모든 이미지 강제 제거 
+```bash
+docker rmi -f $(docker images -q)
+```
+
+
+
 ### 실습 정리 (자원 회수)
 ```bash
 # 컨테이너 중지 후 삭제
@@ -201,20 +237,22 @@ docker rmi nginx
 
 ---
 
+
+
 ## 자주 쓰는 명령어 요약
 
 | 목적 | 명령어 |
 | --- | --- |
 | 컨테이너 실행 | `docker run [옵션] 이미지` |
 | 백그라운드 실행 | `docker run -d 이미지` |
-| 실행 목록 확인 | `docker ps` |
-| 전체 목록 확인 | `docker ps -a` |
+| 컨테이너 실행 목록 확인 | `docker ps` |
+| 컨테이너 전체 목록 확인 | `docker ps -a` |
 | 컨테이너 중지 | `docker stop 이름` |
 | 컨테이너 삭제 | `docker rm 이름` |
 | 이미지 목록 | `docker images` |
 | 이미지 삭제 | `docker rmi 이미지` |
 | 이미지 내려받기 | `docker pull 이미지` |
-| 포트 포워딩 | `docker run -p 호스트:컨테이너 이미지` |
+| 포트 포워딩 | `docker run -p 호스트포트:컨테이너포트 이미지` |
 
 ---
 
