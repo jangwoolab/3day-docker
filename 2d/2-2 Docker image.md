@@ -70,21 +70,21 @@ docker commit -a "hohorang" -m "install curl" mybox myimage:1.0
 Registry에 올리려면 이미지 이름을 `사용자명/리포지토리:태그` 형식으로 맞춰야 합니다.
 ```bash
 # 형식: docker tag [원본이미지] [사용자명/리포지토리:태그]
-docker tag myimage:1.0 hohorang/myimage:1.0
+docker tag myimage:1.0 jangwoolab/myimage:1.0
 ```
 
 ### ② 로그인 (`docker login`)
 ```bash
 # Docker Hub 로그인 (비밀번호 대신 액세스 토큰 권장)
-docker login -u hohorang
+docker login -u jangwoolab
 ```
 
 ### ③ 업로드 (`docker push`)
 ```bash
-docker push hohorang/myimage:1.0
+docker push jangwoolab/myimage:1.0
 
 # 다른 환경에서 내려받아 확인
-docker pull hohorang/myimage:1.0
+docker pull jangwoolab/myimage:1.0
 ```
 
 > 정리: **tag(이름 맞추기) → login(인증) → push(업로드)** 는 어떤 방식으로 만든 이미지든 동일하게 적용되는 배포 3단계입니다.
@@ -162,21 +162,21 @@ Dockerfile로 만든 이미지도 앞서 배운 **tag → login → push** 3단�
 
 ```bash
 # ① 태그 지정 (사용자명/리포지토리:태그)
-docker tag myapp:1.0 hohorang/myapp:1.0
+docker tag myapp:1.0 jangwoolab/myapp:1.0
 
 # ② 로그인
-docker login -u hohorang
+docker login -u jangwoolab
 
 # ③ 업로드
-docker push hohorang/myapp:1.0
+docker push jangwoolab/myapp:1.0
 ```
 
 ### 빌드 시 바로 최종 이름으로 태그하기
 `build` 단계에서 처음부터 Registry 이름으로 태그하면 별도 `tag` 단계를 줄일 수 있습니다.
 ```bash
 # 빌드하면서 바로 push용 이름 지정
-docker build -t hohorang/myapp:1.0 .
-docker push hohorang/myapp:1.0
+docker build -t jangwoolab/myapp:1.0 .
+docker push jangwoolab/myapp:1.0
 ```
 
 > AWS ECR에 올릴 때도 흐름은 같습니다. 태그를 `계정ID.dkr.ecr.리전.amazonaws.com/myapp:1.0` 형식으로 지정하고, ECR 로그인 후 `push` 하면 됩니다. (지난 시간 ECR 개념 참고)

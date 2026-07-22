@@ -63,7 +63,7 @@ Docker Hub는 가장 널리 쓰이는 Public Registry이며, Private Repository�
 2. 이메일·사용자명(Docker ID)·비밀번호로 가입합니다.
 3. 이메일 인증을 완료합니다.
 
-> Docker ID는 이후 이미지 이름의 **네임스페이스**가 됩니다. (예: `hohorang/myapp`)
+> Docker ID는 이후 이미지 이름의 **네임스페이스**가 됩니다. (예: `jangwoolab/myapp:v1.0`)
 
 ### 액세스 토큰(Access Token) 발급
 비밀번호를 직접 쓰는 대신, **액세스 토큰**으로 로그인하는 것이 안전합니다. (CI/CD, 서버 자동화에 특히 권장)
@@ -78,13 +78,13 @@ Docker Hub는 가장 널리 쓰이는 Public Registry이며, Private Repository�
 docker login -u <Docker ID>
 
 # 이미지에 태그 지정 (형식: DockerID/리포지토리:태그)
-docker tag myapp:latest hohorang/myapp:1.0
+docker tag myapp:latest jangwoolab/myapp:1.0
 
 # Docker Hub로 업로드
-docker push hohorang/myapp:1.0
+docker push jangwoolab/myapp:1.0
 
 # 다른 곳에서 내려받기
-docker pull hohorang/myapp:1.0
+docker pull jangwoolab/myapp:1.0
 ```
 
 > 보안 팁: 토큰은 비밀번호와 동일하게 취급하고, 노출되면 즉시 폐기(Revoke) 후 재발급합니다. 소스 코드나 이미지 안에 토큰을 넣지 마세요.
@@ -146,7 +146,7 @@ docker push <계정ID>.dkr.ecr.ap-northeast-2.amazonaws.com/myapp:v1
 | 구성 요소 | 설명 | 예시 |
 | --- | --- | --- |
 | 레지스트리 주소 | 이미지가 있는 Registry (생략 시 Docker Hub) | `docker.io` |
-| 네임스페이스 | 사용자/조직 이름 (공식 이미지는 `library`) | `library`, `hohorang` |
+| 네임스페이스 | 사용자/조직 이름 (공식 이미지는 `library`) | `library`, `jangwoolab` |
 | 리포지토리 | 이미지 이름(버전 묶음) | `nginx`, `myapp` |
 | 태그 | 버전 (생략 시 `latest`) | `1.27`, `latest` |
 
@@ -155,14 +155,14 @@ docker push <계정ID>.dkr.ecr.ap-northeast-2.amazonaws.com/myapp:v1
 nginx
 = docker.io/library/nginx:latest   (완전한 형태)
 
-hohorang/myapp:1.0
-= docker.io/hohorang/myapp:1.0
+jangwoolab/myapp:1.0
+= docker.io/jangwoolab/myapp:1.0
 ```
 
 ### Repository와 Tag의 관계
 하나의 Repository 안에는 여러 Tag(버전)의 이미지가 들어 있습니다.
 ```
-Repository: hohorang/myapp
+Repository: jangwoolab/myapp
    ├─ :1.0
    ├─ :1.1
    ├─ :2.0
